@@ -66,7 +66,7 @@ func TestRunEmitsNormalizedEvents(t *testing.T) {
 	}
 	var types []string
 	var question string
-	for _, l := range strings.Split(strings.TrimSpace(out.String()), "\n") {
+	for l := range strings.SplitSeq(strings.TrimSpace(out.String()), "\n") {
 		var e pluginv1.AgentEvent
 		if err := protojson.Unmarshal([]byte(l), &e); err != nil {
 			t.Fatalf("bad line %q: %v", l, err)
