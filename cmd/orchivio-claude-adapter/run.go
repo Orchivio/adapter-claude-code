@@ -122,8 +122,7 @@ func run(ctx context.Context, stdin io.Reader, stdout, stderr io.Writer, cfg run
 }
 
 func exitCode(err error) int {
-	var ee *exec.ExitError
-	if errors.As(err, &ee) {
+	if ee, ok := errors.AsType[*exec.ExitError](err); ok {
 		return ee.ExitCode()
 	}
 	return 0
